@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulator Latihan Nusantara Shield</title>
+  <link rel="stylesheet" href="sim.css">
+</head>
+<body>
+  <div id="dunia" aria-hidden="true"></div>
+
+  <div id="vinyet" aria-hidden="true"></div>
+
+  <!-- Layar masuk -->
+  <section id="masuk" class="panel tengah" aria-labelledby="judul-masuk">
+    <h1 id="judul-masuk">Simulator Latihan Nusantara Shield</h1>
+    <p class="redup">Anda Operator jaga posko siber RS Kesdam. Insiden latihan: perintah Modbus asing ke pengendali genset.
+      Jalankan doktrin <b>bukti dulu, baru putus</b> dari posko sampai bukti diserahkan ke satuan atasan.</p>
+    <p class="redup kecil">Skenario rekaan dengan data sintetis. Nama satuan, rumah sakit, dan peran tidak merujuk instansi atau sistem nyata, dan simulator ini tidak berafiliasi dengan instansi mana pun.</p>
+    <form id="form-masuk" autocomplete="off">
+      <fieldset class="pilih-mode">
+        <legend class="label">Mode</legend>
+        <label class="kartu-mode" id="kartu-server"><input type="radio" name="mode" value="server">
+          <b>Mode Server</b><span class="redup kecil">Tersambung ke server Nusantara Shield. Setiap aksi memanggil loket sungguhan.</span></label>
+        <label class="kartu-mode" id="kartu-mandiri"><input type="radio" name="mode" value="mandiri">
+          <b>Mode Mandiri</b><span class="redup kecil">Tanpa server. Aturan ditiru mesin peragaan di peramban, dengan SHA-256 dan HMAC sungguhan.</span></label>
+      </fieldset>
+      <p id="info-server" class="kecil redup"></p>
+      <fieldset class="pilih-mode">
+        <legend class="label">Gaya latihan</legend>
+        <label class="kartu-mode"><input type="radio" name="gaya" value="sendiri" checked>
+          <b>Sendiri</b><span class="redup kecil">Anda menjalankan semua langkah lapangan sendiri, supaya setiap langkah doktrin terasa.</span></label>
+        <label class="kartu-mode"><input type="radio" name="gaya" value="tim">
+          <b>Penugasan Tim</b><span class="redup kecil">Anda memutuskan di posko dan menugaskan empat anggota tim. Peragaan: peran tim masih peta jalan.</span></label>
+        <label class="kartu-mode lebar"><input type="radio" name="gaya" value="tur">
+          <b>Tur Penilai (5–10 menit)</b><span class="redup kecil">Berpemandu, tiga babak: coba jalan pintas, bukti dulu baru putus, lalu dua insiden serentak dengan tim.</span></label>
+      </fieldset>
+      <fieldset class="pilih-mode">
+        <legend class="label">Mode simulasi</legend>
+        <label class="kartu-mode"><input type="radio" name="simulasi" value="manual" checked>
+          <b>Manual</b><span class="redup kecil">Anda mengendalikan alur latihan.</span></label>
+        <label class="kartu-mode"><input type="radio" name="simulasi" value="demo">
+          <b>Demo Otomatis</b><span class="redup kecil">Semua tokoh bekerja sendiri sebagai agen. Cocok untuk Dewan Juri.</span></label>
+        <label class="lebar">Skenario demo <select id="masuk-preset">
+          <option value="sop">Alur optimal (SOP sesuai doktrin)</option>
+          <option value="genset">Dampak genset: kesalahan lalu pemulihan</option></select></label>
+      </fieldset>
+      <label>Kualitas grafis <select id="masuk-kualitas">
+        <option value="rendah">Rendah: tanpa bayangan, untuk laptop lama</option>
+        <option value="seimbang" selected>Seimbang: disarankan untuk demo</option>
+        <option value="tinggi">Tinggi: bayangan lembut, layar tajam</option></select></label>
+      <div id="isian-server">
+        <label>Nama akun <input id="masuk-nama" value="operator" required maxlength="40"></label>
+        <label>Kata sandi <input id="masuk-sandi" type="password" maxlength="200" autocomplete="current-password"></label>
+      </div>
+      <div id="isian-mandiri" hidden>
+        <label>Peran <select id="masuk-peran"><option value="operator">Operator (boleh bertindak)</option><option value="pengamat">Pengamat (hanya melihat)</option></select></label>
+      </div>
+      <button type="submit" class="tombol utama">Masuk ke markas</button>
+      <p id="masuk-pesan" class="galat" role="alert"></p>
+    </form>
+    <p class="redup kecil">Mode Server memakai sandi dasbor (tercetak di terminal saat server menyala). Peran Pengamat boleh masuk: tindakannya akan ditolak, dan itu bagian dari pelajaran.</p>
+    <details class="kecil"><summary>Kontrol</summary>
+      <p><b>W A S D</b> atau panah: berjalan · <b>Shift</b>: berlari · klik lantai atau benda: berjalan ke sana ·
+        seret tetikus, <b>Q</b>/<b>R</b>: putar kamera · roda: jarak kamera ·
+        <b>E</b>: berinteraksi (tahan <b>E</b> di Pusat Keputusan) · <b>M</b>: Layar SOC · <b>K</b>: Mode Komando · <b>V</b>: kamera FPS/TPS · <b>B</b>: info perangkat · <b>Tab</b>: pindah fokus kasus · angka: tugaskan tim · <b>H</b>: ringkas panel · <b>N</b>: suara · <b>?</b>: bantuan.</p>
+    </details>
+    <p class="redup kecil">Simulator ini berbunyi (dibangkitkan peramban, tanpa berkas audio). Matikan dengan <b>N</b>.</p>
+  </section>
+
+  <!-- HUD -->
+  <section id="hud" hidden>
+    <div id="hud-alat">
+      <span id="fps" class="cip" title="Bingkai per detik">– fps</span>
+      <span id="pita-mode" class="cip">LATIHAN</span>
+      <button id="tombol-terima" class="tombol kecil bahaya" type="button" hidden>Terima peringatan (X)</button>
+      <button id="tombol-kecil" class="tombol kecil" type="button" aria-label="Perkecil teks">A−</button>
+      <button id="tombol-besar" class="tombol kecil" type="button" aria-label="Perbesar teks">A+</button>
+      <button id="tombol-demo" class="tombol kecil" type="button" title="Mode Demo Otomatis">▶ Demo</button>
+      <button id="tombol-komando" class="tombol kecil" type="button">Komando (K)</button>
+      <button id="tombol-kamera" class="tombol kecil" type="button">Kamera: TPS (V)</button>
+      <button id="tombol-suara" class="tombol kecil" type="button" aria-pressed="true">Suara: nyala (N)</button>
+      <button id="tombol-volume" class="tombol kecil" type="button" aria-expanded="false" aria-controls="panel-volume" title="Atur volume Ambien, Efek, dan Alarm">Volume</button>
+      <button id="tombol-bantuan" class="tombol kecil" type="button" aria-label="Bantuan">? Bantuan</button>
+    </div>
+    <div id="kolom-kiri">
+    <div id="hud-tugas" class="panel">
+      <div class="xp" title="Poin latihan: hiasan permainan, bukan nilai dari server"><p id="poin" class="poin">LEVEL 1 · Prajurit Jaga</p><span id="xp-teks" class="xp-teks">XP 0 / 60</span><div class="xp-bar"><div id="xp-isi"></div></div></div>
+      <div id="antrean" hidden></div>
+      <p id="tugas-babak" class="babak" hidden></p>
+      <p class="label">Tugas sekarang</p>
+      <p id="tugas-judul"></p>
+      <p id="tugas-ket" class="redup kecil"></p>
+      <p id="tugas-mengapa" class="mengapa kecil" hidden><b>Mengapa?</b> <span id="tugas-mengapa-isi"></span></p>
+      <ol id="tugas-daftar" class="kecil"></ol>
+      <div class="baris-tombol">
+        <button id="tombol-layar" class="tombol kecil aksen" type="button">Layar SOC (M)</button>
+        <button id="tombol-ulang" class="tombol kecil" type="button">Atur ulang latihan</button>
+        <a id="tautan-dasbor" class="tombol kecil" href="/" target="_blank" rel="noopener">Buka dasbor</a>
+      </div>
+    </div>
+    <div id="hud-tim" class="panel" hidden>
+      <p class="label">Tim · peragaan · tombol angka</p>
+      <ol id="daftar-tim"></ol>
+      <p class="redup kecil">Server mencatat semua tindakan atas akun Anda. Peran tim belum ada di Nusantara Shield (peta jalan).</p>
+    </div>
+    </div>
+    <div id="radio" hidden role="status"></div>
+    <div id="hud-status" class="panel">
+      <p class="label">Status posko</p>
+      <p><span id="status-postur" class="lencana">–</span> <span id="status-akun" class="redup kecil"></span></p>
+      <p id="status-mode" class="kecil"></p>
+      <p id="status-genset" class="kecil"></p>
+      <p id="status-bukti" class="kecil"></p>
+    </div>
+    <div id="hud-kompas" class="panel"><span id="kompas-panah">▲</span> <span id="kompas-teks"></span></div>
+    <div id="hud-bawaan" class="panel"><p class="label">Bawaan</p>
+      <div class="slot-bawaan"><div class="slot" id="slot-bukti"><span class="ikon ikon-bukti"></span><span class="slot-teks">Paket bukti</span></div>
+        <div class="slot" id="slot-lapsit"><span class="ikon ikon-lapsit"></span><span class="slot-teks">LAPSIT</span></div></div>
+      <ul id="bawaan"></ul></div>
+    <div id="hud-catatan" class="panel"><p class="label">Catatan pelajaran</p><ol id="catatan" reversed></ol></div>
+    <div id="bidik" hidden aria-hidden="true"></div>
+    <div id="kpi" aria-label="Indikator kinerja"></div>
+    <div id="kartu-status" class="panel" hidden><div class="ks-kepala"><b id="ks-judul"></b><button id="ks-tutup" class="tombol kecil" type="button">×</button></div>
+      <p id="ks-status" class="ks-status"></p><ul id="ks-rinci" class="kecil"></ul></div>
+    <ol id="comms" aria-live="polite"></ol>
+    <div id="prompt" hidden></div>
+    <div id="bilah-tahan" hidden><div id="bilah-isi"></div></div>
+  </section>
+
+  <!-- Penjelasan setiap aksi -->
+  <section id="dialog" class="panel tengah" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-judul">
+    <p class="label" id="dialog-tempat"></p>
+    <h2 id="dialog-judul"></h2>
+    <div id="dialog-isi"></div>
+    <div id="dialog-pilihan" hidden></div>
+    <details id="dialog-rinci"><summary>Detail</summary><div id="dialog-rinci-isi"></div><div id="dialog-server" class="server"></div></details>
+    <div class="baris-tombol"><span id="dialog-unduh"></span><button id="dialog-tutup" class="tombol utama" type="button">Lanjut (Enter)</button></div>
+  </section>
+
+  <!-- Prosedur penerimaan bukti di Markas Satuan Atas -->
+  <section id="panel-verif" class="panel tengah" hidden role="dialog" aria-modal="true" aria-labelledby="judul-verif">
+    <p class="label">Markas Satuan Atas · Kasi Siber Satuan Atas</p>
+    <h2 id="judul-verif">Prosedur penerimaan bukti</h2>
+    <p class="redup kecil">Enam langkah, berurutan. Pos jaga hanya memeriksa segel fisik; sidik jari digital baru dicocokkan di sini.</p>
+    <ol id="verif-daftar" class="verif"></ol>
+    <div class="baris-tombol"><button id="verif-tutup" class="tombol" type="button">Tinggalkan (Esc)</button><button id="verif-lanjut" class="tombol utama" type="button">Jalankan langkah 1 (Enter)</button></div>
+  </section>
+
+  <!-- Misi triase SIEM (latihan defensif, data sintetis) -->
+  <section id="siem" hidden aria-labelledby="siem-judul-utama">
+    <div class="dop-kepala"><b id="siem-judul-utama">KONSOL SIEM · MISI TRIASE: 5 ALARM</b><span class="cip peragaan">LATIHAN · DATA SINTETIS</span><span class="kosong"></span>
+      <span id="siem-skor" class="cip"></span><button id="siem-tutup" class="tombol kecil" type="button">Keluar (Esc)</button></div>
+    <div class="dop-isi siem-isi">
+      <div class="dop-kol"><p class="label">Umpan log SIEM</p><ol id="siem-umpan" class="peristiwa"></ol></div>
+      <div class="dop-kol"><p class="label">Rincian alarm</p><p><b id="siem-judul"></b> · sumber <code id="siem-ip"></code></p><pre id="siem-rinci" class="server"></pre>
+        <p class="label">Perintah penyelidikan yang disarankan (klik untuk mengisi)</p><ul id="siem-saran" class="kecil"></ul>
+        <div id="siem-putusan" class="baris-tombol kiri"><button class="tombol" type="button" data-p="abaikan">ABAIKAN (positif palsu)</button><button class="tombol" type="button" data-p="blokir">BLOKIR IP</button><button class="tombol bahaya" type="button" data-p="eskalasi">ESKALASI KE OPERATOR</button></div>
+        <p id="siem-hasil"></p></div>
+      <div class="dop-kol"><p class="label">Terminal analis</p><pre id="siem-terminal" class="terminal"></pre>
+        <form id="siem-form" autocomplete="off"><span class="prompt-terminal">analis@posko:~$</span><input id="siem-masukan" spellcheck="false" maxlength="80" aria-label="Perintah"></form></div>
+    </div>
+  </section>
+
+  <!-- Dasbor Operator: tampilan simulator atas data server yang sama dengan dasbor asli -->
+  <section id="dasbor-op" hidden aria-labelledby="judul-dasbor-op">
+    <div class="dop-kepala"><b id="judul-dasbor-op">NUSANTARA SHIELD · Dasbor Operator</b><span id="dop-sumber" class="cip"></span>
+      <span id="dop-postur" class="lencana">–</span><span class="kosong"></span>
+      <button id="dop-asli" class="tombol kecil" type="button">Buka dasbor asli (tab baru)</button>
+      <button id="dop-berdiri" class="tombol kecil" type="button">Berdiri (Esc)</button></div>
+    <div class="dop-isi">
+      <div class="dop-kol"><p class="label">Layanan</p><ul id="dop-layanan"></ul>
+        <p class="label">Otomasi</p><label class="dop-otomasi"><input id="dop-otomasi" type="checkbox"> Tugaskan tim otomatis (peragaan)</label>
+        <p id="dop-otomasi-ket" class="redup kecil"></p></div>
+      <div class="dop-kol lebar"><p class="label">Kasus fokus · playbook</p><p id="dop-kasus"></p><ol id="dop-langkah"></ol>
+        <div class="baris-tombol kiri"><button id="dop-isolasi" class="tombol bahaya" type="button">⚡ EKSEKUSI ISOLASI (tahan)</button>
+          <button id="dop-pulih" class="tombol" type="button">Pulihkan</button><button id="dop-lapsit" class="tombol" type="button">Unduh LAPSIT</button></div>
+        <div id="dop-tahan"><div id="dop-tahan-isi"></div></div>
+        <p class="label">Bukti</p><ul id="dop-bukti" class="kecil"></ul></div>
+      <div class="dop-kol"><p class="label">Peristiwa</p><ol id="dop-peristiwa" class="peristiwa"></ol></div>
+    </div>
+  </section>
+
+  <!-- Layar SOC: peristiwa dan terminal -->
+  <section id="layar-soc" class="panel tengah lebar" hidden role="dialog" aria-modal="true" aria-labelledby="judul-layar">
+    <div class="kepala-layar">
+      <h2 id="judul-layar">Layar SOC</h2>
+      <div class="tab-layar" role="tablist">
+        <button id="tab-peristiwa" class="tombol kecil aktif" type="button" role="tab">Peristiwa</button>
+        <button id="tab-terminal" class="tombol kecil" type="button" role="tab">Terminal</button>
+        <button id="tab-riwayat" class="tombol kecil" type="button" role="tab">Riwayat &amp; rantai bukti</button>
+      </div>
+      <button id="tutup-layar" class="tombol kecil" type="button">Tutup (Esc)</button>
+    </div>
+    <div id="panel-peristiwa">
+      <p class="redup kecil">Peristiwa dari <span id="sumber-peristiwa">server</span>, terbaru di atas. Data latihan sintetis; alamat dari blok dokumentasi RFC 5737.</p>
+      <ol id="daftar-peristiwa" class="peristiwa"></ol>
+    </div>
+    <div id="panel-terminal" hidden>
+      <pre id="keluaran-terminal" class="terminal"></pre>
+      <form id="form-terminal" autocomplete="off"><span class="prompt-terminal">operator@posko:~$</span><input id="masukan-terminal" spellcheck="false" maxlength="80" aria-label="Perintah terminal"></form>
+      <p class="redup kecil">Ketik <b>bantuan</b>. Perintah memanggil loket yang sama dengan dasbor (Mode Server) atau mesin peragaan (Mode Mandiri).</p>
+    </div>
+    <div id="panel-riwayat" hidden>
+      <p class="redup kecil">Riwayat insiden kronologis, tercatat otomatis: deteksi, status genset, keberangkatan kurir, Pos Jaga, penerimaan dan verifikasi Satuan Atas. Peragaan; terbaru di atas. <button id="unduh-riwayat" class="tombol kecil" type="button">Unduh CSV</button></p>
+      <div class="gulir-riwayat"><table class="riwayat"><thead><tr><th>Waktu</th><th>Tahap</th><th>Penyerah → penerima</th><th>Segel</th><th>Kamera</th><th>Keterangan</th></tr></thead><tbody id="tabel-riwayat"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- Kanal CCTV diperbesar -->
+  <section id="cctv-zoom" hidden aria-label="Kanal CCTV diperbesar">
+    <div class="cctv-atas"><span class="rec">● REC</span><b id="cctv-judul"></b><span id="cctv-waktu" class="cip"></span><span class="cip peragaan">PERAGAAN · KAMERA DALAM SIMULATOR</span><span class="kosong"></span><button id="cctv-tutup" class="tombol kecil" type="button">Kembali (Esc)</button></div>
+    <div class="cctv-bawah"><div id="cctv-kanal" class="baris-tombol kiri"></div><p class="redup kecil">← → ganti kanal · 1–0 pilih kanal · Esc kembali</p><p class="label">Rekaman rantai bukti di kanal ini</p><ol id="cctv-log" class="kecil"></ol></div>
+  </section>
+
+  <!-- Kendali pengamat Mode Demo Otomatis -->
+  <div id="demo-hud" hidden role="region" aria-label="Kendali demo otomatis">
+    <span class="cip demo">DEMO OTOMATIS</span>
+    <div class="demo-teks"><b id="demo-preset"></b><span id="demo-langkah"></span></div>
+    <button id="demo-jeda" class="tombol kecil" type="button">⏸ Jeda</button>
+    <button id="demo-laju" class="tombol kecil" type="button" title="Kecepatan simulasi">1×</button>
+    <button id="demo-sutradara" class="tombol kecil aktif" type="button" aria-pressed="true" title="Kamera otomatis mengikuti agen yang sedang bertugas">🎥 Sutradara</button>
+    <button id="demo-ambil" class="tombol kecil utama" type="button">Ambil alih (Manual)</button>
+  </div>
+
+  <!-- Pengatur volume per bus -->
+  <div id="panel-volume" hidden role="group" aria-label="Volume suara">
+    <p class="label">Volume</p>
+    <label>Ambien <input type="range" min="0" max="100" step="5" data-bus="ambien"></label>
+    <label>Efek <input type="range" min="0" max="100" step="5" data-bus="efek"></label>
+    <label>Alarm <input type="range" min="0" max="100" step="5" data-bus="alarm"></label>
+    <p class="redup kecil">Ambien diredam otomatis saat alarm, pulih setelah peringatan diterima (X). Tombol N membisukan semua.</p>
+  </div>
+
+  <!-- Spanduk pemadaman -->
+  <div id="banner-padam" hidden role="alert"><b>PEMADAMAN</b> <span id="banner-padam-isi"></span></div>
+
+  <!-- Terminal Analis Forensik (tidak memblokir permainan) -->
+  <aside id="forensik-dok" hidden aria-live="polite" aria-label="Terminal forensik Satuan Atas">
+    <div class="fd-kepala"><b>TERMINAL FORENSIK · SATUAN ATAS</b><span class="cip peragaan">PERAGAAN</span><span class="kosong"></span><button id="fd-tutup" class="tombol kecil" type="button" aria-label="Tutup">×</button></div>
+    <ol id="fd-langkah" class="kecil"></ol>
+    <pre id="fd-terminal" class="terminal"></pre>
+  </aside>
+
+  <!-- Praktik forensik sendiri -->
+  <section id="forensik-praktik" hidden role="dialog" aria-modal="true" aria-labelledby="fp-judul">
+    <div class="dop-kepala"><b id="fp-judul">MEJA FORENSIK SATUAN ATAS · PRAKTIK</b><span class="cip peragaan">LATIHAN</span><span class="kosong"></span><button id="fp-tutup" class="tombol kecil" type="button">Keluar (Esc)</button></div>
+    <p id="fp-paket" class="kecil"></p>
+    <div class="fp-isi">
+      <div class="dop-kol"><p class="label">A · Meja perangkat keras</p>
+        <div id="fp-aksi" class="fp-tombol">
+          <button class="tombol" type="button" data-a="segel">Periksa segel &amp; log CCTV</button>
+          <button class="tombol bahaya" type="button" data-a="langsung">Colok media langsung ke laptop</button>
+          <button class="tombol" type="button" data-a="wb">Hubungkan pemblokir tulis ke laptop</button>
+          <button class="tombol" type="button" data-a="usb">Masukkan media bukti ke pemblokir tulis</button>
+          <button class="tombol" type="button" data-a="ubah">Uji manipulasi 1 bit (nyala/mati)</button>
+        </div>
+        <ul id="fp-status" class="kecil"></ul>
+        <p class="label">Mengapa</p><p id="fp-mengapa" class="kecil"></p></div>
+      <div class="dop-kol"><p class="label">B · Terminal forensik (klik perintah untuk mengisi)</p><ol id="fp-langkah" class="kecil"></ol>
+        <pre id="fp-terminal" class="terminal"></pre>
+        <form id="fp-form" autocomplete="off"><span class="prompt-terminal">kasisiber@markas:~$</span><input id="fp-masukan" spellcheck="false" maxlength="140" aria-label="Perintah forensik"></form></div>
+    </div>
+  </section>
+
+  <script type="module" src="sim.js"></script>
+</body>
+</html>
