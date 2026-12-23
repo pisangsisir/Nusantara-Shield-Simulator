@@ -1,0 +1,223 @@
+SIMULATOR LATIHAN NUSANTARA SHIELD (3D orang ketiga)
+Bahan belajar pribadi. Data sintetis. Bukan bagian berkas lomba.
+Dibuat 17-18 November 2026, sesudah pengumpulan karya lomba. Skenario rekaan: nama
+satuan, rumah sakit, dan peran tidak merujuk instansi atau sistem nyata.
+
+CARA MENJALANKAN (Mode Mandiri, tanpa server)
+  macOS / Linux : klik dua kali Jalankan-Simulator.command
+                  (pertama kali di macOS: klik kanan > Buka, karena berkas
+                  belum ditandatangani)
+  Windows       : klik dua kali Jalankan-Simulator.bat
+  Syarat        : Python 3 dan peramban modern (Chrome, Edge, Firefox, Safari).
+  Alamat        : http://127.0.0.1:8766/simulator/  (hanya komputer ini)
+  Berhenti      : tutup jendela terminal.
+
+Membuka index.html langsung (file://) tidak akan jalan: peramban menolak
+modul JavaScript dari file lokal. Karena itu ada peluncur di atas.
+
+DUA MODE
+  Mode Server   Buka simulator dari server Nusantara Shield yang menyala:
+                http://127.0.0.1:8765/static/simulator/
+                (Server Nusantara Shield tidak disertakan di repositori ini.)
+                Masuk dengan sandi dasbor. Setiap aksi memanggil loket API
+                sungguhan; tolakan 409/428/403 adalah jawaban server apa adanya.
+  Mode Mandiri  Tanpa server. Aturan urutan ditiru oleh mesin peragaan di
+                peramban (mesin.js). Sidik jari SHA-256 dan rantai HMAC audit
+                dihitung sungguhan dengan WebCrypto, dengan kunci acak per sesi.
+                Paket bukti dan LAPSIT yang diunduh berlabel PERAGAAN.
+                Ini tiruan untuk belajar, bukan server.
+
+GAYA LATIHAN (pilih di layar masuk)
+  Tur Penilai    5-10 menit, berpemandu tiga babak. Disarankan untuk Dewan Juri.
+  Sendiri        Anda menjalankan semua langkah sendiri.
+  Penugasan Tim  Anda tetap di posko. Setelah menahan isolasi, tekan angka
+                 di panel Tim untuk menugaskan Petugas Bukti, Teknisi OT,
+                 Teknisi Jaringan, dan Perwira Penghubung, lalu pantau
+                 laporan radio. Ini peragaan: server mencatat semua tindakan
+                 atas akun Anda; peran tim belum ada di Nusantara Shield
+                 (peta jalan).
+
+LATIHAN (pilih di konsol latihan Posko SOC)
+  Sabotase OT    genset RS Kesdam; bukti fisik diantar ke kurir.
+  DDoS           portal layanan pasien; bukti cukup di Brankas digital.
+                 Ruang Jaringan (rak) dan meja Layanan Informasi (lorong).
+  Serentak       keduanya. Tab memindah fokus kasus; Pusat Keputusan
+                 bertindak atas kasus yang difokus.
+
+PANEL TUGAS
+  Setiap tugas punya baris "Mengapa?" yang menjelaskan alasan doktrinnya.
+  Poin latihan dan pangkat (Prajurit Jaga sampai Komandan Jaga) hanya hiasan
+  permainan, bukan nilai dari server.
+
+MARKAS SATUAN ATAS (timur, lewat jalan dijaga)
+  Setelah kurir menerima paket bukti genset, kendaraan berangkat melewati
+  Pos Jaga 1 dan 2 (rambu DILARANG STOP, palang pintu, penjaga bersenjata).
+  Pos jaga memeriksa surat jalan dan SEGEL FISIK kantong bukti, lalu
+  mencatat di buku pos. Pos jaga tidak menghitung sidik jari digital.
+  Di Markas, Anda berperan sebagai Kasi Siber Satuan Atas dan menjalankan
+  enam langkah: periksa segel, pasang pemblokir tulis, hitung ulang SHA-256,
+  bandingkan dengan berita acara dan MANIFEST, buka amplop (diperagakan),
+  tanda tangan berita acara (diperagakan).
+  Coba: terminal ubah-paket saat Petugas Bukti menuju kurir.
+
+POSKO YANG HIDUP
+  Analis L1 (triase), L2 (penanganan), L3 (forensik, Ruang Server) bergantian
+  mengetik, berdiri, menunjuk layar, menoleh saat didekati, dan bicara.
+  E di dekat analis: ajak bicara (L3 bisa memeriksa rantai log audit).
+  Kursi Operator (Posko): duduk untuk Dasbor Operator: tahan EKSEKUSI ISOLASI,
+  pulihkan, unduh LAPSIT, dan otomasi tim. Dasbor asli dibuka di tab baru
+  (dasbor asli sengaja tidak bisa ditanam di halaman lain).
+
+MODE KOMANDO (K)
+  Pandangan atas seluruh markas. Penanda status di atas tiap ruang; klik
+  penanda untuk kartu status langsung. Bilah KPI di atas layar.
+
+V9: ALARM, RS KESDAM, MEJA LAYANAN, KURIR KE DANSAT
+  Alarm hidup terus sampai kasus diputus: OT merah cepat, DDoS amber sedang.
+  X atau tombol Terima peringatan: sirene diredam jadi ping berkala.
+  Sayap RS Kesdam (selatan lorong): Ruang OK/ICU dengan monitor EKG,
+  dokter dan perawat, farmasi rantai dingin, jalur daya (amber) dan
+  jaringan (sian) di lantai. Antrean pasien menumpuk saat DDoS.
+  Ruang Genset: sakelar UJI KESALAHAN mematikan genset mendadak -> RS padam,
+  layar FAILED. Ini simulasi kesalahan, bukan fitur Nusantara Shield.
+  Meja Layanan: telepon Admin RS Kesdam berdering saat insiden dan setelah
+  isolasi; E untuk mengangkat (petugas mengangkat sendiri setelah 8 detik).
+  Kurir berjalan ke Dansat: segel diperiksa dan diparaf, lalu ke kendaraan.
+  Rantai penguasaan bukti tercatat berwaktu sampai Kasi Siber Satuan Atas.
+  Posko: jam WIB/WITA/WIT/UTC, papan kesiapsiagaan, peta Nusantara skematis
+  (E: alur pelaporan berjenjang), papan regu jaga di Ruang Dansat.
+  A- / A+: ukuran teks HUD. Percakapan tampil di bilah komunikasi bawah.
+
+V13: PAPAN NAMA DI DADA, SUARA SUASANA SOC, ANIMASI BERKAS
+  Identitas tokoh dua lapis (v13.1):
+  - Gelembung peran di atas kepala: terbaca dari jauh tanpa zum. Bila dua
+    gelembung bertumpuk di layar, yang lebih dekat yang tampil.
+  - Pelat nama di dada kanan: pelat hitam, huruf putih tebal, bingkai perak,
+    nama peran singkat. Tanpa lambang, tanpa pangkat, tanpa tulisan satuan.
+  Label kuning AGEN tetap ada di Mode Demo, di atas gelembung peran.
+  Jalur LAPSIT (v13.2), manual seperti purwarupa v6:
+  - Printer posko -> Dansat membaca, menandatangani, mencap DIKETAHUI.
+  - Kurir menunggu di Ruang Dansat sampai LAPSIT ditandatangani. Dansat
+    menyerahkan LAPSIT asli (map merah) bersama kantong bukti; salinan
+    diarsipkan.
+  - Markas Satuan Atas: kurir menyerahkan LAPSIT dulu, lalu koper. Kasi Siber
+    mencocokkan sidik jari di LAPSIT dengan citra flashdisk.
+  Pengiriman LAPSIT otomatis ke satuan atas dan CSIRT: peta jalan.
+  Posko SOC ditata ulang: tiga meja terpisah menghadap dinding layar
+  (Analis L1 · Operator · Analis L2), lorong 2,15 m. Kursi Operator di tengah
+  meja utama; Pusat Keputusan di ujung kiri meja utama. Tim lapangan siaga di
+  dekat pintu Posko, tidak lagi menghalangi printer dan dinding CCTV.
+  Animasi yang terlihat:
+  - Brankas: roda kombinasi diputar, pintu berayun, paket diambil dari rak.
+  - Printer: lembar LAPSIT keluar dari celah ke baki, lalu diambil.
+  - Dansat: duduk, membaca, membalik halaman, menandatangani, mencap
+    DIKETAHUI. Untuk kurir: mengangkat kantong bukti, memeriksa segel dari
+    dua sisi, memaraf berita acara, lalu mengembalikannya.
+  Berlaku di Mode Manual, Penugasan Tim, dan Demo Otomatis (kamera
+  Sutradara mendekat ke animasi).
+  Suara: tiga jalur volume (Ambien, Efek, Alarm) lewat tombol Volume.
+  Ambien diredam otomatis saat alarm, pulih perlahan setelah X.
+  Bunyi berposisi 3D: ketikan analis, langkah tokoh, derit kursi, obrolan
+  radio teredam (tanpa kata), telepon, printer, brankas, pena, stempel.
+  Ruang Server terdengar paling bising, Posko sedang, lorong tenang.
+  Denyut telemetri di Posko mengikuti postur (AMAN, WASPADA, KRITIS, PADAM).
+  Lampu plafon disembunyikan saat kamera di atas plafon (tampilan lebih rapi).
+
+V12: MODE DEMO OTOMATIS DAN TAMPILAN RINGKAS
+  Layar masuk > Mode simulasi: Manual atau Demo Otomatis. Di permainan,
+  tombol "▶ Demo" di bilah atas memulai demo kapan saja (latihan diatur ulang).
+  Demo Otomatis: semua tokoh bekerja sendiri sebagai agen. Label kuning
+  "AGEN · ..." di atas kepala menunjukkan keputusan yang sedang dijalankan.
+  Urutan: konsol -> (genset) -> isolasi -> tim lapangan -> kurir -> Pos Jaga
+  -> Kasi Siber -> Analis Forensik -> LAPSIT disahkan.
+  Skenario: Alur optimal (SOP), atau Dampak genset (kesalahan, CCTV, pulih).
+  Kendali pengamat (bawah layar): Jeda/Lanjut, 1x/2x, Sutradara (kamera
+  mengikuti agen yang bekerja), Ambil alih (kembali ke Mode Manual).
+  Dialog kini berupa poin singkat; teks lengkap dan jawaban server di "Detail".
+  Status gagal (FAILED, INVALID, DITOLAK) berwarna merah.
+  Label melayang diperkecil; di mode FPS hanya sasaran yang berlabel.
+  Laptop forensik dan pemblokir tulis diperbesar.
+
+V11: CCTV, RIWAYAT INSIDEN, MEJA FORENSIK SATUAN ATAS
+  CCTV 10 kanal (CAM-01 s.d. CAM-10): genset & kelistrikan RS, ruang server,
+  posko, koridor, keberangkatan kurir, rute kurir, Pos Jaga, pintu Markas,
+  ruang serah terima, meja forensik. Dinding pantau di dinding timur Posko
+  menampilkan kesepuluhnya; klik kanal atau tekan C untuk memperbesar.
+  Kamera berada di dalam simulator (peragaan), bukan rekaman sungguhan.
+  Layar SOC (M) > Riwayat & rantai bukti: kronologi otomatis berisi waktu,
+  penyerah -> penerima, nomor segel, dan kamera yang merekam. Unduh CSV.
+  Jalur kurir kini cukup satu Pos Jaga (identitas kurir dan segel fisik).
+  Semua tokoh berlencana peran di atas kepala dan pelat nama di dada kanan.
+  NPC bergegas saat insiden berjalan (kecepatan tak bergantung fps layar).
+  Uji kesalahan genset: lampu gedung redup, lampu darurat berdenyut, spanduk
+  hitung mundur UPS, SpO2 ICU turun, suhu lemari obat naik (waktu dipercepat),
+  dampak tercatat di riwayat; evaluasi FAILED muncul setelah sekitar 8 detik.
+  Markas Satuan Atas: begitu Kasi Siber menerima koper, Analis Forensik
+  mengambil media bukti, memasang pemblokir tulis (LED DAYA dan RO), duduk,
+  lalu mengetik empat perintah di terminal forensik (tampil di panel kanan
+  dan di layar laptop). Sidik jari dihitung sungguhan oleh peramban dari isi
+  paket; verify-lapsit adalah alat peragaan. Hasil VALID: LAPSIT terverifikasi.
+  Meja forensik (E): tonton, praktik sendiri (colok langsung ditolak, media
+  hanya lewat pemblokir tulis, uji manipulasi 1 bit), atau playbook 6 langkah.
+
+V10: MISI TRIASE SIEM, SERAH TERIMA KASI SIBER, RUANG JARINGAN
+  J atau Analis L1 > Kerjakan misi triase SIEM: lima alarm sintetis (alamat
+  RFC 5737). Selidiki dengan perintah yang disarankan (keluaran sintetis,
+  bukan cangkang sungguhan), lalu putuskan ABAIKAN, BLOKIR IP, atau ESKALASI
+  KE OPERATOR. Putusan benar menambah XP; bilah LEVEL/XP di kiri atas hanya
+  hiasan permainan, bukan nilai dari server.
+  Kurir turun dari kendaraan di Markas Satuan Atas, membawa koper bukti, dan
+  menyerahkannya ke Kasi Siber di meja verifikasi (koper berpindah ke meja).
+  RS Kesdam: pasien di Ruang OK dan ICU dengan ventilator (berhenti saat
+  padam), loket pendaftaran dan antrean yang memanjang saat DDoS. Saat padam,
+  dokter bedah dan perawat ICU melapor lewat radio.
+  Ruang Jaringan: petugas jaga, rak firewall/IDS, rak SIMRS, CCTV, panel akses,
+  papan skema alamat (contoh), dan menara antena VSAT di luar gedung timur.
+  Dekati lalu tekan E untuk penjelasan tiap perangkat.
+
+KUALITAS GRAFIS (layar masuk): Rendah, Seimbang (disarankan), Tinggi.
+  Angka fps tampil di pojok kanan atas. Turunkan bila di bawah 50 fps.
+
+ALUR SABOTASE OT (gaya Sendiri)
+  1 Mulai latihan di konsol       6 Lapor ke Dansat
+  2 Tahan isolasi (bukti dulu)    7 Serahkan flashdisk ke kurir
+  3 Ambil paket bukti di Brankas  8 Pulihkan jalur OT (sidik jari dicek ulang)
+  4 Cek fisik genset              9 Evaluasi dan tutup insiden
+  5 Cetak LAPSIT
+  Coba juga mencabut sakelar sebelum bukti disegel: server/mesin menolak (409).
+
+KONTROL
+  W A S D / panah  jalan            Shift   lari
+  Klik lantai/benda  jalan ke sana  Q / R   putar kamera 45 derajat
+  Seret tetikus    putar kamera     Roda    jarak kamera
+  V                kamera orang pertama (FPS) / orang ketiga (TPS)
+                   FPS: klik layar untuk membidik dengan tetikus, bidik benda,
+                   klik kiri atau E untuk berinteraksi; Esc melepas tetikus
+  B                info perangkat yang sedang dibidik/didekati
+  E                berinteraksi (TAHAN E di Pusat Keputusan)
+  M                Layar SOC: tab Peristiwa dan Terminal
+  J                misi triase SIEM          K   Mode Komando
+  C                dinding pantau CCTV (Esc kembali, panah ganti kanal)
+  Tab              pindah fokus kasus
+  1-9              tugaskan tim / pilih di dialog
+  H                ringkas panel    N       suara nyala/mati
+  ?                bantuan          Esc / Enter  tutup dialog
+
+SUARA
+  Semua bunyi dibangkitkan peramban (Web Audio), tanpa berkas audio:
+  dengung rak dan genset menurut jarak, alarm saat KRITIS, ketikan terminal,
+  segel bukti, printer, sakelar, tolakan server. Bunyi hanya hiasan; semua
+  informasinya juga tampil di layar.
+
+TERMINAL (Layar SOC > Terminal)
+  bantuan, status, audit, bukti, verifikasi-audit
+  ubah-bukti   ubah satu bita bukti, lalu lihat pemulihan ditolak
+  ubah-log     sunting satu entri audit, lalu jalankan verifikasi-audit
+  Di Mode Server dua perintah ubah-* tidak menyentuh posko sungguhan; keduanya
+  menjalankan lab Coba Jalan Pintas milik server.
+
+ISI PAKET
+  simulator/index.html, sim.js, sim.css, mesin.js, aset.js, suara.js
+  docs/API-SIMULATOR.md (acuan loket API untuk pengembangan lanjut)
+  docs/RISET-DAN-RANCANGAN.md (temuan riset warroom SOC dan rancangan lanjutan)
+  simulator/vendor/three.min.js (three.js r187, lisensi MIT, lihat LICENSE-three.txt)
