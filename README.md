@@ -32,7 +32,7 @@
 
 ## 🚀 Coba sekarang
 
-| | |
+| Jalur | Cara memakai |
 |---|---|
 | **Daring** | [**Buka demo**](https://pisangsisir.github.io/Nusantara-Shield-Simulator/). Tanpa pasang, di Chrome, Edge, Firefox, atau Safari. Tekan **Demo** untuk melihat alur penuh; tekan **Ambil alih** kapan saja untuk memegang kendali. |
 | **Luring** | Perlu Python 3. macOS/Linux: `Jalankan-Simulator.command`. Windows: `Jalankan-Simulator.bat`. Lalu buka `http://127.0.0.1:8766/simulator/`. |
@@ -113,11 +113,11 @@ Mode Mandiri adalah tiruan di peramban untuk belajar, bukan server. Semua data s
 ## 📂 Isi repositori
 
 ```text
-simulator/            situs statis: HTML, modul ES, CSS, three.js (vendor/)
-docs/                 panduan, riset dan rancangan, kontrak API, gambar README
-keikutsertaan/        bukti keikutsertaan (sertifikat peserta)
+simulator/            situs statis: HTML, ES, CSS, three.js
+docs/                 panduan, riset, kontrak API, gambar
+keikutsertaan/        bukti keikutsertaan (sertifikat)
 .github/workflows/    penerbitan demo ke GitHub Pages
-Jalankan-Simulator.*  peluncur luring (macOS/Linux dan Windows)
+Jalankan-Simulator.*  peluncur luring (macOS/Linux, Windows)
 ```
 
 [Panduan lengkap](docs/PANDUAN-LENGKAP.txt) · [Riset dan rancangan](docs/RISET-DAN-RANCANGAN.md) · [Keikutsertaan](keikutsertaan/README.md) · Repositori lomba: [Nusantara-Shield](https://github.com/pisangsisir/Nusantara-Shield)
