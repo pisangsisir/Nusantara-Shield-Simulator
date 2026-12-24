@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-labelledby="jdl ket">
+<title id="jdl">Fitur Nusantara Shield · Simulator</title>
+<desc id="ket">Enam fitur: tiga gaya latihan, dua insiden, rantai bukti sungguhan, alur LAPSIT, posko hidup, dan jalan tanpa server atau akun.</desc>
+<style>
+.sans{font-family:Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif}
+.mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace}
+.kilau{opacity:0;animation:kilau 9s ease-in-out infinite}
+@keyframes kilau{0%,6%{opacity:0}12%{opacity:.20}24%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.kilau{animation:none}}
+</style>
+<defs>
+  <clipPath id="kartu"><rect width="1280" height="340" rx="24"/></clipPath>
+  <clipPath id="sel"><rect width="392" height="136" rx="18"/></clipPath>
+  <linearGradient id="latar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1018"/><stop offset="1" stop-color="#090b10"/></linearGradient>
+  <radialGradient id="g1" cx="0" cy="0" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22c55e" stop-opacity=".13"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g2" cx="1280" cy="340" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a78bfa" stop-opacity=".16"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+  <pattern id="titik" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" fill-opacity=".06"/></pattern>
+  <linearGradient id="pelangi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22c55e"/><stop offset=".25" stop-color="#38bdf8"/><stop offset=".5" stop-color="#3b82f6"/><stop offset=".75" stop-color="#a78bfa"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+</defs>
+<g clip-path="url(#kartu)">
+  <rect width="1280" height="340" fill="url(#latar)"/>
+  <rect width="1280" height="340" fill="url(#titik)"/>
+  <rect width="1280" height="340" fill="url(#g1)"/><rect width="1280" height="340" fill="url(#g2)"/>
+
+  <g transform="translate(24,24)">
+    <g clip-path="url(#sel)">
+      <rect width="392" height="136" rx="18" fill="#11141b"/>
+      <rect width="392" height="136" rx="18" class="kilau" fill="#22c55e" style="animation-delay:0.0s"/>
+      <rect width="5" height="136" fill="#22c55e"/>
+    </g>
+    <rect x=".75" y=".75" width="390.5" height="134.5" rx="17.25" fill="none" stroke="#2a2d37" stroke-width="1.5"/>
+    <rect x="22" y="20" width="44" height="44" rx="12" fill="#22c55e" fill-opacity=".16" stroke="#22c55e" stroke-opacity=".55" stroke-width="1.4"/>
+    <g transform="translate(32,30)" style="color:#22c55e" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g>
+    <text x="80" y="35" class="mono" font-size="11" font-weight="700" letter-spacing="2.4" fill="#22c55e">LATIHAN</text>
+    <text x="80" y="58" class="sans" font-size="19" font-weight="700" fill="#f4f4f5">Tiga gaya latihan</text>
+    <text x="22" y="98" class="sans" font-size="13.5" fill="#a1a1aa">Tur Penilai (5–10 menit, berpemandu),</text><text x="22" y="118" class="sans" font-size="13.5" fill="#a1a1aa">Sendiri, dan Penugasan Tim.</text>
+  </g>
+  <g transform="translate(444,24)">
+    <g clip-path="url(#sel)">
+      <rect width="392" height="136" rx="18" fill="#11141b"/>
+      <rect width="392" height="136" rx="18" class="kilau" fill="#ef4444" style="animation-delay:1.5s"/>
+      <rect width="5" height="136" fill="#ef4444"/>
+    </g>
+    <rect x=".75" y=".75" width="390.5" height="134.5" rx="17.25" fill="none" stroke="#2a2d37" stroke-width="1.5"/>
+    <rect x="22" y="20" width="44" height="44" rx="12" fill="#ef4444" fill-opacity=".16" stroke="#ef4444" stroke-opacity=".55" stroke-width="1.4"/>
+    <g transform="translate(32,30)" style="color:#ef4444" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 L5 13.5 H11 L9.5 21.5 L19 10 H12.5 Z"/></g>
+    <text x="80" y="35" class="mono" font-size="11" font-weight="700" letter-spacing="2.4" fill="#ef4444">SKENARIO</text>
+    <text x="80" y="58" class="sans" font-size="19" font-weight="700" fill="#f4f4f5">Dua insiden</text>
+    <text x="22" y="98" class="sans" font-size="13.5" fill="#a1a1aa">Sabotase OT (genset rumah sakit) dan DDoS</text><text x="22" y="118" class="sans" font-size="13.5" fill="#a1a1aa">(portal pasien); bisa berjalan Serentak.</text>
+  </g>
+  <g transform="translate(864,24)">
+    <g clip-path="url(#sel)">
+      <rect width="392" height="136" rx="18" fill="#11141b"/>
+      <rect width="392" height="136" rx="18" class="kilau" fill="#38bdf8" style="animation-delay:3.0s"/>
+      <rect width="5" height="136" fill="#38bdf8"/>
+    </g>
+    <rect x=".75" y=".75" width="390.5" height="134.5" rx="17.25" fill="none" stroke="#2a2d37" stroke-width="1.5"/>
+    <rect x="22" y="20" width="44" height="44" rx="12" fill="#38bdf8" fill-opacity=".16" stroke="#38bdf8" stroke-opacity=".55" stroke-width="1.4"/>
+    <g transform="translate(32,30)" style="color:#38bdf8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5 L7 20.5 M17 3.5 L15 20.5 M4 9 H20 M3.5 15.5 H19.5"/></g>
+    <text x="80" y="35" class="mono" font-size="11" font-weight="700" letter-spacing="2.4" fill="#38bdf8">BUKTI</text>
+    <text x="80" y="58" class="sans" font-size="19" font-weight="700" fill="#f4f4f5">Rantai bukti sungguhan</text>
+    <text x="22" y="98" class="sans" font-size="13.5" fill="#a1a1aa">SHA-256 dan HMAC lewat WebCrypto. Ubah satu</text><text x="22" y="118" class="sans" font-size="13.5" fill="#a1a1aa">bita lewat Terminal: pemulihan DITOLAK.</text>
+  </g>
+  <g transform="translate(24,184)">
+    <g clip-path="url(#sel)">
+      <rect width="392" height="136" rx="18" fill="#11141b"/>
+      <rect width="392" height="136" rx="18" class="kilau" fill="#f59e0b" style="animation-delay:4.5s"/>
+      <rect width="5" height="136" fill="#f59e0b"/>
+    </g>
+    <rect x=".75" y=".75" width="390.5" height="134.5" rx="17.25" fill="none" stroke="#2a2d37" stroke-width="1.5"/>
+    <rect x="22" y="20" width="44" height="44" rx="12" fill="#f59e0b" fill-opacity=".16" stroke="#f59e0b" stroke-opacity=".55" stroke-width="1.4"/>
+    <g transform="translate(32,30)" style="color:#f59e0b" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.6"/><circle cx="12" cy="7" r="2.6"/><circle cx="19.5" cy="16" r="2.6"/><path d="M6.4 15.8 L10.7 9.3 M14.2 8.6 L18.2 13.7"/></g>
+    <text x="80" y="35" class="mono" font-size="11" font-weight="700" letter-spacing="2.4" fill="#f59e0b">ALUR</text>
+    <text x="80" y="58" class="sans" font-size="19" font-weight="700" fill="#f4f4f5">Alur LAPSIT</text>
+    <text x="22" y="98" class="sans" font-size="13.5" fill="#a1a1aa">Cetak di Posko, paraf Dansat, kurir, Pos Jaga,</text><text x="22" y="118" class="sans" font-size="13.5" fill="#a1a1aa">lalu verifikasi Kasi Siber di Satuan Atas.</text>
+  </g>
+  <g transform="translate(444,184)">
+    <g clip-path="url(#sel)">
+      <rect width="392" height="136" rx="18" fill="#11141b"/>
+      <rect width="392" height="136" rx="18" class="kilau" fill="#3b82f6" style="animation-delay:6.0s"/>
+      <rect width="5" height="136" fill="#3b82f6"/>
+    </g>
+    <rect x=".75" y=".75" width="390.5" height="134.5" rx="17.25" fill="none" stroke="#2a2d37" stroke-width="1.5"/>
+    <rect x="22" y="20" width="44" height="44" rx="12" fill="#3b82f6" fill-opacity=".16" stroke="#3b82f6" stroke-opacity=".55" stroke-width="1.4"/>
+    <g transform="translate(32,30)" style="color:#3b82f6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2.4"/><path d="M8 20.5 H16 M12 16.5 V20.5"/></g>
+    <text x="80" y="35" class="mono" font-size="11" font-weight="700" letter-spacing="2.4" fill="#3b82f6">POSKO</text>
+    <text x="80" y="58" class="sans" font-size="19" font-weight="700" fill="#f4f4f5">Posko hidup</text>
+    <text x="22" y="98" class="sans" font-size="13.5" fill="#a1a1aa">CCTV 10 kanal, Mode Komando, Demo Otomatis,</text><text x="22" y="118" class="sans" font-size="13.5" fill="#a1a1aa">suara 3D prosedural, dan misi triase SIEM.</text>
+  </g>
+  <g transform="translate(864,184)">
+    <g clip-path="url(#sel)">
+      <rect width="392" height="136" rx="18" fill="#11141b"/>
+      <rect width="392" height="136" rx="18" class="kilau" fill="#a78bfa" style="animation-delay:7.5s"/>
+      <rect width="5" height="136" fill="#a78bfa"/>
+    </g>
+    <rect x=".75" y=".75" width="390.5" height="134.5" rx="17.25" fill="none" stroke="#2a2d37" stroke-width="1.5"/>
+    <rect x="22" y="20" width="44" height="44" rx="12" fill="#a78bfa" fill-opacity=".16" stroke="#a78bfa" stroke-opacity=".55" stroke-width="1.4"/>
+    <g transform="translate(32,30)" style="color:#a78bfa" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/><path d="M10 3 V6.5 M14 3 V6.5 M10 17.5 V21 M14 17.5 V21 M3 10 H6.5 M3 14 H6.5 M17.5 10 H21 M17.5 14 H21"/></g>
+    <text x="80" y="35" class="mono" font-size="11" font-weight="700" letter-spacing="2.4" fill="#a78bfa">LURING</text>
+    <text x="80" y="58" class="sans" font-size="19" font-weight="700" fill="#f4f4f5">Tanpa server, tanpa akun</text>
+    <text x="22" y="98" class="sans" font-size="13.5" fill="#a1a1aa">Mesin peragaan berjalan di peramban Anda.</text><text x="22" y="118" class="sans" font-size="13.5" fill="#a1a1aa">Daring lewat GitHub Pages, luring lewat Python.</text>
+  </g>
+  <rect y="334" width="1280" height="6" fill="url(#pelangi)"/>
+</g>
+<rect x=".75" y=".75" width="1278.5" height="338.5" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>
+</svg>
